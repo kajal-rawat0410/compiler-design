@@ -1,29 +1,27 @@
 import re
-keywords = [
-    'if', 'else', 'while', 'for', 'int',
-    'float', 'char', 'return', 'void'
-]
-operators = ['+', '-', '*', '/', '=', '>', '<']
-special_symbols = ['(', ')', '{', '}', ';', ',']
+keywords = ["int", "float", "char", "if", "else",
+            "while", "for", "return", "void", "main"]
+operators = ["+", "-", "*", "/", "=", "<", ">", "%"]
+special = [";", ",", "(", ")", "{", "}", "[", "]"]
 code = input("Enter a statement: ")
 tokens = re.findall(
-    r'[a-zA-Z_]\w*|\d+|[+\-*/=<>]|[(){};,]',
+    r"'[^']*'|\"[^\"]*\"|[A-Za-z_]\w*|\d+|==|!=|<=|>=|[+\-*/%=<>]|\S",
     code
 )
-print("\nLexical Analysis:")
-print("-------------------------")
+print("\nLEXICAL ANALYSIS")
+print("Token\t\tType")
 for token in tokens:
     if token in keywords:
-        print(token, " : Keyword")
-
-    elif token in operators:
-        print(token, " : Operator")
-
-    elif token in special_symbols:
-        print(token, " : Special Symbol")
-
+        print(token, "\t\tKeyword")
+    elif token.startswith("'") or token.startswith('"'):
+        print(token, "\t\tString Constant")
     elif token.isdigit():
-        print(token, " : Constant")
-
+        print(token, "\t\tConstant")
+    elif token in operators or token in ["==", "!=", "<=", ">="]:
+        print(token, "\t\tOperator")
+    elif token in special:
+        print(token, "\t\tSpecial Symbol")
+    elif token.isidentifier():
+        print(token, "\t\tIdentifier")
     else:
-        print(token, " : Identifier")
+        print(token, "\t\tInvalid Token")
